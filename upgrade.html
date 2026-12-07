@@ -11,17 +11,31 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 
-    <!-- Pinterest Tag -->
+    <!-- Pinterest Tag (Multi-Conta por ?pt_acc=conta1 / conta2) -->
     <script>
-    !function(e){if(!window.pintrk){window.pintrk = function () {
-    window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
-      n=window.pintrk;n.queue=[],n.version="3.0";var
-      t=document.createElement("script");t.async=!0,t.src=e;var
-      r=document.getElementsByTagName("script")[0];
-      r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-    pintrk('load', '2614194179722');
-    pintrk('page');
-    pintrk('track', 'pagevisit');
+    (function(){
+      var PINTEREST_TAGS = {
+        'conta1': '2614194179722'
+        // Adicione sua 2ª conta aqui: , 'conta2': 'ID_DA_TAG_CONTA_2'
+      };
+      var params = new URLSearchParams(window.location.search);
+      var acc = (params.get('pt_acc') || '').trim().toLowerCase();
+      if (acc && PINTEREST_TAGS[acc]) {
+        try { localStorage.setItem('_pt_acc', acc); } catch (_) {}
+      } else {
+        try { acc = localStorage.getItem('_pt_acc') || 'conta1'; } catch (_) { acc = 'conta1'; }
+      }
+      var tagId = PINTEREST_TAGS[acc] || PINTEREST_TAGS['conta1'];
+      !function(e){if(!window.pintrk){window.pintrk = function () {
+      window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
+        n=window.pintrk;n.queue=[],n.version="3.0";var
+        t=document.createElement("script");t.async=!0,t.src=e;var
+        r=document.getElementsByTagName("script")[0];
+        r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+      pintrk('load', tagId);
+      pintrk('page');
+      pintrk('track', 'pagevisit');
+    })();
     </script>
     <noscript>
     <img height="1" width="1" style="display:none;" alt=""
